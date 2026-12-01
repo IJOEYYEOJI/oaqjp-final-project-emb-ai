@@ -2,21 +2,22 @@
 """Flask web application for Watson NLP emotion detection."""
 
 from flask import Flask, render_template, request
+
 from EmotionDetection import emotion_detector
+
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    """Display the emotion detection homepage."""
+    """Render the emotion detection application homepage."""
     return render_template("index.html")
 
 
 @app.route("/emotionDetector")
 def detect_emotion():
-    """Analyze text and handle invalid input."""
-
+    """Analyze submitted text and display the emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
 
     response = emotion_detector(text_to_analyze)
